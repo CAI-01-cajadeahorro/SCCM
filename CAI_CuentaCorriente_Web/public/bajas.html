@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAI Futuro Activo A.C. - Carga de bajas</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/bajas.js"></script>
+</head>
+<body>
+  <!-- El encabezado y la navegación los agrega js/pagina.js -->
+  <div class="app oculto" id="app">
+    <div class="barra" aria-label="Acciones">
+      <button class="btn btn-verde solo-admin" id="btn-baja">Dar de baja seleccionados</button>
+      <button class="btn solo-admin oculto" id="btn-reingreso">Reactivar (mismo No. de socio)</button>
+      <button class="btn solo-admin" id="btn-subir" title="Archivo con No. de socio y, opcionalmente, fecha, motivo y plazo de reingreso">Subir archivo de bajas</button>
+      <button class="btn" id="btn-exportar">Exportar a Excel</button>
+      <span class="seleccion" id="seleccion"></span>
+    </div>
+
+    <section class="indicadores" aria-label="Indicadores">
+      <div class="kpi"><div class="titulo">Socios activos</div><div class="valor" id="k-activos">-</div></div>
+      <div class="kpi rojo"><div class="titulo">Bajas vigentes</div><div class="valor" id="k-bajas">-</div></div>
+      <div class="kpi"><div class="titulo">Reingreso corto plazo</div><div class="valor" id="k-corto">-</div></div>
+      <div class="kpi"><div class="titulo">Reingreso mediano plazo</div><div class="valor" id="k-mediano">-</div></div>
+      <div class="kpi"><div class="titulo">Reingreso largo plazo</div><div class="valor" id="k-largo">-</div></div>
+      <div class="kpi verde"><div class="titulo">Reingresos realizados</div><div class="valor" id="k-reingresos">-</div></div>
+    </section>
+
+    <section class="filtros" aria-label="Filtros">
+      <label>Buscar socio: <input type="search" id="f-buscar" placeholder="Nombre o número"></label>
+      <label>Empresa: <select id="f-empresa"></select></label>
+      <label id="filtro-plazo" class="oculto">Plazo de reingreso: <select id="f-plazo"></select></label>
+      <button class="btn btn-sec" id="btn-limpiar">Limpiar</button>
+    </section>
+
+    <div class="pestanas" role="tablist">
+      <button class="pestana activa" role="tab" id="tab-activos" aria-selected="true">Dar de baja (socios activos)</button>
+      <button class="pestana" role="tab" id="tab-bajas" aria-selected="false">Bajas registradas</button>
+      <button class="pestana" role="tab" id="tab-movimientos" aria-selected="false">Historial de movimientos</button>
+    </div>
+    <main class="contenido" id="vista-activos" role="tabpanel" aria-labelledby="tab-activos"></main>
+    <main class="contenido oculto" id="vista-bajas" role="tabpanel" aria-labelledby="tab-bajas"></main>
+    <main class="contenido oculto" id="vista-movimientos" role="tabpanel" aria-labelledby="tab-movimientos"></main>
+
+    <footer class="estado">
+      <span id="estado">Listo</span>
+      <span class="lema">Por una cultura de ahorro que active tu futuro</span>
+    </footer>
+  </div>
+</body>
+</html>

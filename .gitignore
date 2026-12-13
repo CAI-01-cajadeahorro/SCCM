@@ -1,0 +1,33 @@
+# ============================================================================
+#  Archivos que NO se suben al repositorio
+# ============================================================================
+
+# Datos reales del sistema web: información personal de socios, préstamos,
+# morosos, usuarios (contraseñas cifradas), historial y bitácora
+CAI_CuentaCorriente_Web/datos/
+datos/
+
+# Archivos de Excel / reportes de Microsip con información de socios
+*.xlsx
+*.xls
+*.xlsm
+*.ods
+*.csv
+
+# Compilación de la versión Visual Basic .NET
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# Node.js
+node_modules/
+npm-debug.log*
+
+# Sistema operativo / editores
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.claude/

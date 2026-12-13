@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión - CAI Futuro Activo</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/login.js"></script>
+</head>
+<body>
+  <main class="pagina-login">
+    <div class="tarjeta-login">
+      <img class="logo" src="img/logo.png" alt="CAI Futuro Activo A.C. - Por una cultura de ahorro que active tu futuro">
+
+      <!-- Inicio de sesión -->
+      <form id="form-login" class="oculto" autocomplete="on" novalidate>
+        <h1>Sistema de Cuenta Corriente</h1>
+        <p class="sub">Ingrese su usuario y contraseña</p>
+        <div class="campo"><label for="usuario">Usuario</label>
+          <input id="usuario" name="username" autocomplete="username" required></div>
+        <div class="campo"><label for="clave">Contraseña</label>
+          <input id="clave" name="password" type="password" autocomplete="current-password" required></div>
+        <label class="check"><input type="checkbox" id="mostrar"> Mostrar contraseña</label>
+        <div class="error" id="error-login" role="alert"></div>
+        <button class="btn btn-grande" type="submit">INGRESAR</button>
+      </form>
+
+      <!-- Primer uso: crear administrador -->
+      <form id="form-inicial" class="oculto" novalidate>
+        <h1>Configuración inicial</h1>
+        <p class="info">Es la primera vez que se abre el sistema. Cree el usuario <b>Administrador</b>,
+          que podrá cargar el Excel de préstamos y dar de alta a otros usuarios.</p>
+        <div class="campo"><label for="i-usuario">Usuario (para iniciar sesión)</label>
+          <input id="i-usuario" autocomplete="username" required></div>
+        <div class="campo"><label for="i-nombre">Nombre completo</label>
+          <input id="i-nombre" autocomplete="name" required></div>
+        <div class="campo"><label for="i-clave">Contraseña</label>
+          <input id="i-clave" type="password" autocomplete="new-password" required>
+          <span class="ayuda">Mínimo 8 caracteres, con letras y números.</span></div>
+        <div class="campo"><label for="i-confirmar">Confirmar contraseña</label>
+          <input id="i-confirmar" type="password" autocomplete="new-password" required></div>
+        <div class="error" id="error-inicial" role="alert"></div>
+        <button class="btn btn-verde btn-grande" type="submit">CREAR ADMINISTRADOR</button>
+      </form>
+
+      <!-- Contraseña temporal: cambio obligatorio -->
+      <form id="form-cambio" class="oculto" novalidate>
+        <h1>Cambie su contraseña</h1>
+        <p class="info">Su contraseña es temporal. Establezca una nueva para continuar.</p>
+        <div class="campo"><label for="c-nueva">Nueva contraseña</label>
+          <input id="c-nueva" type="password" autocomplete="new-password" required>
+          <span class="ayuda">Mínimo 8 caracteres, con letras y números.</span></div>
+        <div class="campo"><label for="c-confirmar">Confirmar contraseña</label>
+          <input id="c-confirmar" type="password" autocomplete="new-password" required></div>
+        <div class="error" id="error-cambio" role="alert"></div>
+        <button class="btn btn-verde btn-grande" type="submit">GUARDAR Y CONTINUAR</button>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

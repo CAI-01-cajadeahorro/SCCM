@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CAI Futuro Activo A.C. - Cuentas morosos préstamos</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/morosos.js"></script>
+</head>
+<body>
+  <!-- El encabezado y la navegación los agrega js/pagina.js -->
+  <div class="app oculto" id="app">
+    <div class="barra" aria-label="Acciones">
+      <button class="btn btn-verde solo-admin" id="btn-subir" title="Acepta .xlsx, .xls, .ods, .csv o .txt con cualquier acomodo de columnas">Subir archivo de morosos</button>
+      <button class="btn" id="btn-exportar" title="Columnas del archivo cargado + % de morosidad, morosidad y total a pagar">Exportar a Excel</button>
+      <button class="btn btn-sec" id="btn-detalle" disabled title="Seleccione un socio de la tabla">Ver detalle del socio</button>
+      <button class="btn btn-sec" id="btn-estado-cuenta" disabled title="Seleccione un socio de la tabla">Estado de cuenta (Excel)</button>
+      <span class="nota-barra" id="nota-tasa"></span>
+    </div>
+
+    <section class="indicadores" aria-label="Indicadores">
+      <div class="kpi"><div class="titulo">Cuentas morosas</div><div class="valor" id="k-cuentas">-</div></div>
+      <div class="kpi"><div class="titulo">Socios</div><div class="valor" id="k-socios">-</div></div>
+      <div class="kpi rojo"><div class="titulo">Importe atrasado</div><div class="valor" id="k-atrasado">-</div></div>
+      <div class="kpi rojo"><div class="titulo" id="k-titulo-mora">Morosidad</div><div class="valor" id="k-mora">-</div></div>
+      <div class="kpi verde"><div class="titulo">Total a pagar</div><div class="valor" id="k-total">-</div></div>
+      <div class="kpi"><div class="titulo">Empresas</div><div class="valor" id="k-empresas">-</div></div>
+    </section>
+
+    <section class="filtros" aria-label="Filtros">
+      <label>Buscar socio: <input type="search" id="f-buscar" placeholder="Nombre o número"></label>
+      <label>Empresa: <select id="f-empresa"></select></label>
+      <button class="btn btn-sec" id="btn-limpiar">Limpiar</button>
+    </section>
+
+    <div class="pestanas" role="tablist">
+      <span class="pestana activa">Cuentas con atraso</span>
+    </div>
+    <main class="contenido" id="vista-morosos"></main>
+
+    <footer class="estado">
+      <span id="estado">Listo</span>
+      <span class="lema">Por una cultura de ahorro que active tu futuro</span>
+    </footer>
+  </div>
+</body>
+</html>

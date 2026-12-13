@@ -1,0 +1,3 @@
+# Datos con información personal de socios y usuarios: no se versionan
+datos/
+node_modules/
